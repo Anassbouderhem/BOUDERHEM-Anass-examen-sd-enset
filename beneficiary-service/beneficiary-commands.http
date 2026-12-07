@@ -1,0 +1,32 @@
+POST http://localhost:8081/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "Bouderhem",
+  "prenom": "Anass",
+  "rib": "1234567812345678901234",
+  "type": "PHYSIQUE"
+}
+
+###
+POST http://localhost:8081/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "ABC SARL",
+  "prenom": "Societe",
+  "rib": "021780000098765432101234",
+  "type": "MORALE"
+}
+
+
+###
+POST http://localhost:8081/commands/beneficiaries/create
+Content-Type: application/json
+
+{
+  "nom": "",
+  "prenom": "Sara",
+  "rib": "111111122233312345678901234",
+  "type": "PHYSIQUE"
+}

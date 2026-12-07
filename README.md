@@ -35,3 +35,17 @@ Lancement : `docker compose up -d`
 | Serializer | Jackson (general, events, messages) |
 
 ![Application connectee dans Axon Server](screenshots/img_2.png)
+
+### cote Command
+
+| Commande | Evenement | Endpoint |
+|---|---|---|
+| `CreateBeneficiaryCommand` | `BeneficiaryCreatedEvent` | `POST /commands/beneficiaries/create` |
+
+Regles : nom et prenom obligatoires, type obligatoire.
+
+Test 1, creation valide (200) :
+![Creation valide](screenshots/img_3.png)
+
+Test 2, nom vide (400) :
+![Nom vide](screenshots/img_4.png)
