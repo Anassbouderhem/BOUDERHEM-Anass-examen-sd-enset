@@ -1,4 +1,4 @@
-package net.bouderhem.anass.transferservice.commands;
+package net.bouderhem.anass.transferservice.commands.commands;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
