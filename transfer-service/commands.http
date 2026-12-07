@@ -1,0 +1,36 @@
+###
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "1234567812345678901234",
+  "sourceRib": "011780000012345678901234",
+  "amount": 500,
+  "description": "Loyer decembre",
+  "type": "NORMAL"
+}
+
+###
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "1234567812345678901234",
+  "sourceRib": "011780000012345678901234",
+  "amount": 99,
+  "description": "Test limite",
+  "type": "NORMAL"
+}
+
+
+###
+POST http://localhost:8082/commands/transfers/create
+Content-Type: application/json
+
+{
+  "beneficiaryId": "1234567812345678901234",
+  "sourceRib": "011780000012345678901234",
+  "amount": 200000,
+  "description": "Test solde",
+  "type": "NORMAL"
+}

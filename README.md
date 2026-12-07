@@ -60,3 +60,37 @@ Test 2, nom vide (400) :
 ![Beneficiaire par id](screenshots/img_6.png)
 ![Table beneficiaries](screenshots/img_8.png)
 ![Axon](screenshots/img_7.png)
+
+## transfer-service
+
+| Parametre | Valeur |
+|---|---|
+| Port | 8082 |
+| Base | `transfer_db` |
+| Axon Server | `localhost:8124` |
+| Serializer | Jackson (general, events, messages) |
+
+![Application connectee dans Axon Server](screenshots/img_12.png)
+
+### Cote Command
+
+| Commande | Evenement | Endpoint |
+|---|---|---|
+| `CreateTransferCommand` | `TransferCreatedEvent` | `POST /commands/transfers/create` |
+
+Regles : montant strictement superieur a 100 DH, solde du compte source
+suffisant , beneficiaire, RIB source et type
+(NORMAL ou INSTANTANE) obligatoires. 
+Le statut initial est `PENDING`.
+
+Test 1, creation valide (200) :
+![Creation valide](screenshots/img_9.png)
+
+Test 2, montant egal a 99 (400) :
+![Montant refuse](screenshots/img_10.png)
+
+Test 3, solde insuffisant (400) :
+![Solde insuffisant](screenshots/img_11.png)
+
+Evenements dans Axon Server :
+![Evenements Transfer](screenshots/img_13.png)

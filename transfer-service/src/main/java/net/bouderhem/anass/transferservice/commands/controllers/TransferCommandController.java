@@ -23,7 +23,7 @@ public class TransferCommandController {
         this.commandGateway = commandGateway;
     }
 
-    @PostMapping("/create/transfers")
+    @PostMapping("/transfers/create")
     public CompletableFuture<CreateTransferResponse> create(@RequestBody CreateTransferRequest request) {
         String id = UUID.randomUUID().toString();
         return commandGateway.<String>send(new CreateTransferCommand(
