@@ -49,3 +49,14 @@ Test 1, creation valide (200) :
 
 Test 2, nom vide (400) :
 ![Nom vide](screenshots/img_4.png)
+
+### cote Query
+| Requete | Reponse | Endpoint |
+|---|---|---|
+| `GetAllBeneficiariesQuery` | `BeneficiaryListResponse` | `GET /query/beneficiaries` |
+| `GetBeneficiaryByIdQuery` | `BeneficiaryResponse` | `GET /query/beneficiaries/{id}` |
+
+![Liste des beneficiaires](screenshots/img_5.png)
+![Beneficiaire par id](screenshots/img_6.png)
+![Table beneficiaries](screenshots/img_8.png)
+![Axon](screenshots/img_7.png)

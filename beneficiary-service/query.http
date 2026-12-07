@@ -1,0 +1,5 @@
+###
+GET http://localhost:8081/query/beneficiaries
+
+###
+GET http://localhost:8081/query/beneficiaries/b9e610d5-988e-4bc7-b99a-eca8ef2907ef
