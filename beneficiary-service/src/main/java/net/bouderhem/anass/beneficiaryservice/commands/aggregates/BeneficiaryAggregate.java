@@ -1,0 +1,57 @@
+package net.bouderhem.anass.beneficiaryservice.commands.aggregates;
+
+import net.bouderhem.anass.beneficiaryservice.commands.commands.CreateBeneficiaryCommand;
+import net.bouderhem.anass.beneficiaryservice.enums.PersonType;
+import net.bouderhem.anass.beneficiaryservice.events.BeneficiaryCreatedEvent;
+import org.axonframework.commandhandling.CommandHandler;
+import org.axonframework.eventsourcing.EventSourcingHandler;
+import org.axonframework.modelling.command.AggregateIdentifier;
+import org.axonframework.modelling.command.AggregateLifecycle;
+import org.axonframework.spring.stereotype.Aggregate;
+
+@Aggregate
+public class BeneficiaryAggregate {
+    @AggregateIdentifier
+    private String id;
+    private String nom;
+    private String prenom;
+    private String rib;
+    private PersonType type;
+
+    public BeneficiaryAggregate() {
+    }
+
+    @CommandHandler
+    public BeneficiaryAggregate(CreateBeneficiaryCommand command) {
+        if (isBlank(command.getNom())) {
+            throw new IllegalArgumentException("Le nom est obligatoire");
+        }
+        if (isBlank(command.getPrenom())) {
+            throw new IllegalArgumentException("Le prenom est obligatoire");
+        }
+        if (command.getType() == null) {
+            throw new IllegalArgumentException("Le type de personne est obligatoire (PHYSIQUE ou MORALE)");
+        }
+
+        AggregateLifecycle.apply(new BeneficiaryCreatedEvent(
+                command.getId(),
+                command.getNom(),
+                command.getPrenom(),
+                command.getRib(),
+                command.getType()
+        ));
+    }
+
+    @EventSourcingHandler
+    public void on(BeneficiaryCreatedEvent event) {
+        this.id = event.getId();
+        this.nom = event.getNom();
+        this.prenom = event.getPrenom();
+        this.rib = event.getRib();
+        this.type = event.getType();
+    }
+
+    private boolean isBlank(String value) {
+        return value == null || value.isBlank();
+    }
+}
