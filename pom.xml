@@ -43,4 +43,7 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+    <modules>
+        <module>beneficiary-service</module>
+    </modules>
 </project>

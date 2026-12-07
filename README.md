@@ -24,3 +24,14 @@ Lancement : `docker compose up -d`
 
 ![Dashboard Axon Server](screenshots/img_1.png)
 ![Bases dans pgAdmin](screenshots/img.png)
+
+## beneficiary-service
+
+| Parametre | Valeur |
+|---|---|
+| Port | 8081 |
+| Base | `beneficiary_db` |
+| Axon Server | `localhost:8124` |
+| Serializer | Jackson (general, events, messages) |
+
+![Application connectee dans Axon Server](screenshots/img_2.png)
