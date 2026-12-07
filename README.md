@@ -42,7 +42,7 @@ Lancement : `docker compose up -d`
 |---|---|---|
 | `CreateBeneficiaryCommand` | `BeneficiaryCreatedEvent` | `POST /commands/beneficiaries/create` |
 
-Regles : nom et prenom obligatoires, type obligatoire.
+Regles : nom et prenom obligatoires, type obligatoire, rib de 24 caractères.
 
 Test 1, creation valide (200) :
 ![Creation valide](screenshots/img_3.png)

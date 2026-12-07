@@ -32,6 +32,9 @@ public class BeneficiaryAggregate {
         if (command.getType() == null) {
             throw new IllegalArgumentException("Le type de personne est obligatoire (PHYSIQUE ou MORALE)");
         }
+        if (!simulateRibValidationService(command.getRib())) {
+            throw new IllegalArgumentException("RIB invalide : " + command.getRib());
+        }
 
         AggregateLifecycle.apply(new BeneficiaryCreatedEvent(
                 command.getId(),
@@ -53,5 +56,8 @@ public class BeneficiaryAggregate {
 
     private boolean isBlank(String value) {
         return value == null || value.isBlank();
+    }
+    private boolean simulateRibValidationService(String rib) {
+        return rib != null && rib.matches("\\d{24}");
     }
 }
